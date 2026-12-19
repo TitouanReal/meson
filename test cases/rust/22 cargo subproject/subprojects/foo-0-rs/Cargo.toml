@@ -14,6 +14,7 @@ version = "1.0"
 
 [dependencies]
 mybar = { version = "0.1", package = "bar", default-features = false }
+renamed_macro = { version = "0.1", package = "mymacro" }
 
 [dependencies.common]
 version = "0.0.1"

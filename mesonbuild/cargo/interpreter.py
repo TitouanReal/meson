@@ -119,7 +119,10 @@ class PackageConfiguration:
             dep = manifest.dependencies[name]
             dep_key = PackageKey(dep.package, dep.api)
             dep_pkg = self.dep_packages[dep_key]
-            dep_lib_name = dep_pkg.library_name(self.for_machine)
+            # Procedural macros are always built for the build machine.
+            is_proc_macro = dep_pkg.manifest.lib.crate_type == ['proc-macro']
+            dep_machine = MachineChoice.BUILD if is_proc_macro else self.for_machine
+            dep_lib_name = dep_pkg.library_name(dep_machine)
             dep_crate_name = name if name != dep.package else dep_pkg.manifest.lib.name
             dependency_map[dep_lib_name] = dep_crate_name
         return dependency_map

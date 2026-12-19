@@ -19,5 +19,5 @@ pub extern "C" fn rust_func() -> i32 {
     unsafe {
          v = extra_func();
     };
-    mybar::VALUE + v
+    mybar::VALUE + v + renamed_macro::zero!()
 }
